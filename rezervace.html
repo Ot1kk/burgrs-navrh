@@ -19,8 +19,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-padding-top:calc(var(--bar) + 60px)}
-body{background:var(--paper);color:var(--ink);font-family:var(--cond);font-size:19px;line-height:1.35;-webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.35),transparent 60%),radial-gradient(ellipse at 90% 60%,rgba(120,90,40,.08),transparent 55%)}
+body{background:var(--paper);color:var(--ink);font-family:var(--cond);font-size:19px;line-height:1.35;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
@@ -445,6 +444,10 @@ footer .links a::after{content:" →";color:var(--gold)}
 .rez .foto{width:100%;height:auto;border-radius:4px}
 .rez .towns{margin:32px 0 26px}.rez .towns b{font:600 19px var(--slab);text-transform:none;overflow-wrap:anywhere;text-align:right}
 #ok{outline:0}.rez .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+/* číslice stejným písmem jako ceny v menu */
+.pole>button,#t,.seznam b,.kal .hl span,.kal .mr button,.kal .mr button:disabled,.rez #sum b{font-family:var(--menu);font-weight:900;font-variant-numeric:normal}
+.kal .mr button{font-size:18px}.seznam b{font-size:19px}
+.rez .dole a[href^=tel]{font:900 23px/1 var(--menu);font-variant-numeric:normal;text-decoration:none;white-space:nowrap;margin-left:4px}.rez .dole a[href^=tel]:hover{color:var(--rust)}
 [hidden]{display:none!important}
 .zpw{display:none}
 @media (max-width:900px){.rez{padding:34px 0 60px}.rez .wrap{grid-template-columns:minmax(0,1fr);gap:44px}.rez form{margin-top:30px}
