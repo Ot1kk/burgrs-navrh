@@ -32,7 +32,7 @@ h1{font-family:var(--slab);font-weight:700;font-size:clamp(36px,7vw,52px);line-h
 fieldset{border:0;margin-bottom:30px;min-width:0}
 legend,.f label{display:block;font-family:var(--slab);font-weight:600;font-size:20px;margin-bottom:12px}
 .opts{display:grid;gap:8px}
-.days{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.ppl{grid-template-columns:repeat(8,1fr)}.times{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
+.days{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.ppl{grid-template-columns:repeat(8,1fr)}.times{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
 .opts label{position:relative;display:block;cursor:pointer}
 .opts input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .opts span{display:grid;place-content:center;text-align:center;min-height:48px;padding:6px 4px;border:1.5px solid var(--line);border-radius:4px;font-weight:500;line-height:1.15;transition:background-color .15s,border-color .15s}
@@ -40,6 +40,29 @@ legend,.f label{display:block;font-family:var(--slab);font-weight:600;font-size:
 @media (hover:hover){.opts label:hover span{border-color:var(--ink)}}
 .opts input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}.opts input:checked+span small{color:var(--paper2)}
 .opts input:focus-visible+span,.btn:focus-visible,.f input:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.opts input:disabled{cursor:not-allowed}.opts input:disabled+span{color:var(--ink2);border-style:dashed;background:none;opacity:.6;text-decoration:line-through}.opts input:disabled+span small{text-decoration:none}
+@media (hover:hover){.opts label:hover input:disabled+span{border-color:var(--line)}}
+.bar{display:block;height:5px;margin:6px 10px 3px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--rust);transform-origin:0 50%}
+.opts input:checked+span .bar{background:#574b3d}.opts input:checked+span .bar i{background:var(--gold)}
+.plan{position:relative;aspect-ratio:1/1.12;border:2px solid var(--ink);border-radius:4px;background:#f1ead3}
+.plan>*{position:absolute}
+.pult{left:0;top:0;width:66%;height:10%;background:var(--teal);color:var(--paper);display:grid;place-content:center;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:16px;border-radius:0 0 4px 0}
+.okna{left:-2px;top:18%;bottom:8%;width:6px;background:repeating-linear-gradient(180deg,#f1ead3 0 30px,var(--ink) 30px 38px);border-left:2px solid var(--ink)}
+.lbl{font-size:15px;color:var(--ink2)}
+.sloup{width:7%;aspect-ratio:1;border-radius:50%;background:var(--teal);transform:translate(-50%,-50%)}
+.vchod{right:7%;bottom:-2px;width:20%;height:4px;background:#f1ead3}
+.stul{transform:translate(-50%,-50%);border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:4px;font:600 20px/1 var(--slab);cursor:pointer;display:grid;place-content:center;text-align:center;min-width:46px;min-height:46px;transition:background-color .15s,color .15s,border-color .15s}
+.stul small{display:block;font:500 15px/1.1 var(--cond);margin-top:3px}
+.stul::before,.stul::after{content:"";position:absolute;background:repeating-linear-gradient(90deg,var(--ink) 0 16px,transparent 16px 26px);height:6px;left:50%;width:var(--z);transform:translateX(-50%);border-radius:3px;opacity:.8}
+.stul::before{top:-11px}.stul::after{bottom:-11px}
+@media (hover:hover){.stul:not(:disabled):hover{background:var(--paper2)}}
+.stul:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.stul[aria-pressed=true]{background:var(--rust);border-color:var(--rust);color:#fff8e8}
+.stul:disabled{cursor:not-allowed}
+.stul.plny{background:var(--wood);border-color:var(--wood);color:#cdbfa0}
+.stul.maly{background:none;border:2px dashed #a8997a;color:var(--ink2)}.stul.maly::before,.stul.maly::after{opacity:.25}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;list-style:none;font-size:17px}.leg li{display:flex;align-items:center;gap:8px}
+.leg i{width:18px;height:18px;border:2px solid var(--ink);border-radius:3px;background:var(--paper)}.leg .a i{background:var(--rust);border-color:var(--rust)}.leg .b i{background:var(--wood);border-color:var(--wood)}.leg .c i{background:none;border:2px dashed #a8997a}
 .f{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:30px}
 .f input{width:100%;height:52px;border:1.5px solid var(--line);border-radius:4px;background:#f7f1de;color:var(--ink);font:500 19px var(--cond);padding:0 14px}
 .btn{display:inline-flex;justify-content:center;border:0;cursor:pointer;text-decoration:none;font:600 19px var(--cond);text-transform:uppercase;letter-spacing:.07em;padding:16px 26px;border-radius:4px;background:var(--ink);color:var(--paper)}
@@ -65,6 +88,11 @@ legend,.f label{display:block;font-family:var(--slab);font-weight:600;font-size:
   <fieldset><legend>Který den?</legend><div class="opts days" id="days"></div></fieldset>
   <fieldset><legend>Kolik vás přijde?</legend><div class="opts ppl" id="ppl"></div><p class="hint">Je vás víc než osm? Zavolejte na <a href="tel:+420604187489">604&nbsp;187&nbsp;489</a>.</p></fieldset>
   <fieldset><legend>V kolik?</legend><div class="opts times" id="times"></div></fieldset>
+  <fieldset><legend>Který stůl?</legend>
+    <div class="plan" id="plan"><div class="pult">Kuchyně a bar</div><div class="okna"></div><span class="lbl" style="left:4%;bottom:1.5%">okna</span><div class="sloup" style="left:36%;top:39%"></div><div class="sloup" style="left:67%;top:39%"></div><div class="vchod"></div><span class="lbl" style="right:12%;bottom:1.5%">vchod</span></div>
+    <ul class="leg"><li><i></i>Volný</li><li class="a"><i></i>Váš výběr</li><li class="b"><i></i>Obsazený</li><li class="c"><i></i>Malý pro vás</li></ul>
+    <p class="hint" id="info" aria-live="polite"></p>
+    <p class="hint">Rozmístění stolů i obsazenost jsou jen ukázka, ne skutečný stav.</p></fieldset>
   <div class="f"><div><label for="n">Jméno</label><input id="n" autocomplete="name"></div><div><label for="t">Telefon</label><input id="t" type="tel" inputmode="tel" autocomplete="tel"></div></div>
   <p class="err" id="err" role="alert"></p>
   <button class="btn">Rezervovat stůl</button>
@@ -86,16 +114,33 @@ const now=new Date(),left=now.getHours()*60+now.getMinutes()+30;
 const slots=[];for(let m=660;m<=1230;m+=30)slots.push(m);
 const days=[];for(let i=0;days.length<8;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
   if(CLOSED.includes(p2(d.getMonth()+1)+'-'+p2(d.getDate()))||(i===0&&left>1230))continue;
-  days.push({i,l:i===0?'dnes':i===1?'zítra':DN[d.getDay()],d:`${d.getDate()}. ${d.getMonth()+1}.`})}
-$('days').innerHTML=days.map((x,j)=>opt('d',j,`${x.l}<small>${x.d}</small>`,!j)).join('');
+  days.push({i,w:d.getDay(),l:i===0?'dnes':i===1?'zítra':DN[d.getDay()],d:`${d.getDate()}. ${d.getMonth()+1}.`})}
+/* UKÁZKA: vymyšlené stoly a obsazenost. n=číslo, m=míst, x/y=střed v %, w/h=velikost v % */
+const T=[[1,2,16,24,14,11],[2,2,16,47,14,11],[3,2,16,70,14,11],[4,4,51,26,20,11],[5,4,84,26,20,11],[6,4,51,50,20,11],[7,4,84,50,20,11],[8,6,47,69.5,29,11],[9,2,84,69.5,14,11],[10,8,45,89.8,40,9]].map(([n,m,x,y,w,h])=>({n,m,x,y,w,h}));
+const rnd=a=>{let h=2166136261;for(const c of a){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return(h>>>0)/4294967296};
+/* oběd a večer bývá víc plno, pátek až neděle taky; host sedí hodinu a půl */
+const start=(x,m,t)=>{const v=x.w===0||x.w>=5?.09:.03,q=m>=1050&&m<=1170?.24:m>=690&&m<=780?.17:.05;return rnd(x.d+'|'+m+'|'+t.n)<q+v};
+const full=(x,m,t)=>[m,m-30,m-60].some(k=>k>=660&&start(x,k,t));
+const share=x=>{let a=0;slots.forEach(m=>T.forEach(t=>a+=full(x,m,t)));return a/(slots.length*T.length)};
+$('days').innerHTML=days.map((x,j)=>{const o=share(x);return opt('d',j,`${x.l}<small>${x.d}</small><b class="bar"><i style="transform:scaleX(${o.toFixed(2)})"></i></b><small>plno z ${Math.round(o*100)} %</small>`,!j)}).join('');
 $('ppl').innerHTML=[1,2,3,4,5,6,7,8].map(n=>opt('p',n,n,n===2)).join('');
-const val=n=>document.querySelector(`input[name=${n}]:checked`)?.value;
-function times(){const k=val('h'),t=days[val('d')].i===0;$('times').innerHTML=slots.filter(m=>!t||m>=left).map(m=>{const h=Math.floor(m/60)+':'+p2(m%60);return opt('h',h,h,h===k)}).join('')}
-times();$('days').addEventListener('change',times);
+const val=n=>document.querySelector(`input[name=${n}]:checked`)?.value,hm=m=>Math.floor(m/60)+':'+p2(m%60);
+const kus=n=>n===1?'1 stůl':n<5?n+' stoly':n+' stolů';
+let stul=null;
+T.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='stul';b.style.cssText=`left:${t.x}%;top:${t.y}%;width:${t.w}%;height:${t.h}%;--z:${t.m/2*26-10}px`;b.innerHTML=`${t.n}<small>${t.m} ${t.m<5?'místa':'míst'}</small>`;
+  b.addEventListener('click',()=>{stul=stul===t.n?null:t.n;$('err').textContent='';plan()});t.b=b;$('plan').append(b)});
+function times(){const k=val('h'),x=days[val('d')],p=+val('p');
+  $('times').innerHTML=slots.filter(m=>x.i!==0||m>=left).map(m=>{const v=T.filter(t=>t.m>=p&&!full(x,m,t)).length,h=opt('h',m,`${hm(m)}<small>${v?kus(v):'plno'}</small>`,v&&m==k);return v?h:h.replace('<input','<input disabled')}).join('');plan()}
+function plan(){const x=days[val('d')],m=+val('h'),p=+val('p');
+  T.forEach(t=>{const f=m&&full(x,m,t),z=t.m<p;if(t.n===stul&&(f||z||!m))stul=null;
+    t.b.className='stul'+(f?' plny':z?' maly':'');t.b.disabled=!m||f||z;t.b.setAttribute('aria-pressed',t.n===stul);
+    t.b.setAttribute('aria-label',`Stůl ${t.n}, ${t.m} ${t.m<5?'místa':'míst'}, ${f?'obsazený':z?'malý pro váš počet':m?'volný':'nejdřív vyberte čas'}`)});
+  $('info').textContent=!m?'Vyberte čas a uvidíte, které stoly jsou volné.':stul?`Vybraný stůl ${stul}, ${x.l} ${x.d} v ${hm(m)}.`:'Klepněte na volný stůl.'}
+times();['days','ppl'].forEach(i=>$(i).addEventListener('change',times));$('times').addEventListener('change',()=>{$('err').textContent='';plan()});
 $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('n').value.trim(),t=$('t').value.trim();
-  const bad=!val('h')?['Vyberte čas.',document.querySelector('input[name=h]')]:!n?['Napište jméno.',$('n')]:t.replace(/\D/g,'').length<9?['Napište telefon, aspoň devět číslic.',$('t')]:null;
-  $('err').textContent=bad?bad[0]:'';if(bad){bad[1].focus();return}
-  const x=days[val('d')];$('sum').innerHTML='';[['Den',`${x.l} ${x.d}`],['Čas',val('h')],['Počet hostů',val('p')],['Jméno',n],['Telefon',t]].forEach(([a,b])=>{const r=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;r.append(dt,dd);$('sum').append(r)});
+  const bad=!val('h')?['Vyberte čas.',document.querySelector('input[name=h]:not(:disabled)')]:!stul?['Vyberte stůl na plánku.',document.querySelector('.stul:not(:disabled)')]:!n?['Napište jméno.',$('n')]:t.replace(/\D/g,'').length<9?['Napište telefon, aspoň devět číslic.',$('t')]:null;
+  $('err').textContent=bad?bad[0]:'';if(bad){bad[1]?.focus();return}
+  const x=days[val('d')];$('sum').innerHTML='';[['Den',`${x.l} ${x.d}`],['Čas',hm(val('h'))],['Počet hostů',val('p')],['Stůl','č. '+stul],['Jméno',n],['Telefon',t]].forEach(([a,b])=>{const r=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;r.append(dt,dd);$('sum').append(r)});
   $('f').hidden=true;$('ok').hidden=false;scrollTo(0,0);$('ok').focus({preventScroll:true})});
 $('again').addEventListener('click',()=>{$('ok').hidden=true;$('f').hidden=false;scrollTo(0,0)});
 </script>
