@@ -412,10 +412,10 @@ footer .links a::after{content:" →";color:var(--gold)}
 
 /* ---------- rezervace ---------- */
 .rez{padding:64px 0 96px;font-variant-numeric:lining-nums}
-.rez .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:80px;align-items:center}
+.rez .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:64px;align-items:center}
 .rez h1{font-family:var(--slab);font-weight:700;font-size:clamp(42px,5vw,64px);line-height:.98}
 .rez .lead{font-size:22px;color:var(--ink2);margin-top:14px}
-.rez form{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 30px;margin-top:40px}
+.rez form{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 24px;margin-top:40px}
 .rez label,.pole{grid-column:span 2;font-weight:500;font-size:18px;color:var(--ink2);min-width:0}.rez label.w{grid-column:span 3}
 .rez input,.pole>button{display:block;width:100%;min-width:0;height:48px;margin-top:2px;padding:0;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:600 21px var(--slab);font-variant-numeric:lining-nums;text-align:left;-webkit-appearance:none;appearance:none;outline:0}
 .pole{position:relative}
@@ -452,6 +452,7 @@ footer .links a::after{content:" →";color:var(--gold)}
 .zpw{display:none}
 @media (max-width:900px){.rez{padding:34px 0 60px}.rez .wrap{grid-template-columns:minmax(0,1fr);gap:44px}.rez form{margin-top:30px}
 .top .status{display:none}.zpw{display:block;margin-left:auto;padding:12px 0;font-weight:600;font-size:17px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none}}
+@media (min-width:901px) and (max-width:1200px){.pole{grid-column:span 3}.pole:first-child{grid-column:1/-1}}
 @media (max-width:560px){.rez form{gap:22px 24px}.pole{grid-column:span 3}.rez label.w,.pole:first-child{grid-column:1/-1}.rez .dole .btn{width:100%}}
 </style>
 </head>
@@ -492,7 +493,7 @@ footer .links a::after{content:" →";color:var(--gold)}
   </section>
   <p class="pozn">Ukázka návrhu, obsazenost je vymyšlená. Skutečná rezervace by běžela přes hotový rezervační systém, takže formulář může vypadat trochu jinak.</p>
 </div>
-<img class="foto" src="neon-s.webp" alt="Interiér bistra s neonovým nápisem Burgr's">
+<img class="foto" src="vecer-s.webp" width="1500" height="1125" alt="Prostřené stoly v bistru večer, na zdi svítí neon Burgr's">
 </div></main>
 <footer>
   <div class="wrap">
