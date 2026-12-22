@@ -410,6 +410,9 @@ footer .links a::after{content:" →";color:var(--gold)}
 .tabs::after{right:0;width:64px;margin-left:-64px;background:linear-gradient(270deg,var(--paper) 15%,transparent)}
 .tabs.l::before{opacity:1}.tabs.r::after{opacity:0}
 }
+html{touch-action:manipulation}
+.menu{padding-bottom:0}
+@media (max-width:900px){.anat{margin-top:calc(var(--bar)*-1)}  .my figure:first-child figcaption{margin-top:36px}}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
@@ -436,7 +439,7 @@ footer .links a::after{content:" →";color:var(--gold)}
     <img class="hphoto hfull" id="hfull" src="tac-B4.webp" alt="Burgr s hranolky, coleslawem a omáčkou na tácu" fetchpriority="high">
     <div class="stack" id="stack" aria-hidden="true"></div>
     <div class="intro">
-      <img class="hword" src="wordmark-s.webp" alt="Burgr's Fresh Burger Bistro">
+      <img class="hword" width="329" height="84" src="wordmark-s.webp" alt="Burgr's Fresh Burger Bistro">
       <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=Burgr%27s+Fresh+Burger+Bistro+Hodon%C3%ADn" target="_blank" rel="noopener"><b>4,6</b> · 2&nbsp;714 recenzí na Googlu</a>
       <p class="lab">Hodonín · vedle zimního stadionu</p>
       <h1 id="anat-h">Čerstvé burgry <br class="d">v máslové briošce.</h1>
@@ -727,7 +730,12 @@ function layout(){
   st.style.cssText=`width:${Wk}px;height:${Hk}px;left:${sl}px;top:${sy}px;margin:0;transform-origin:0 0`;
   L.forEach(l=>{l.im.style.width=(l.w+2*PAD)*k+'px';l.im.style.left=(l.x-PAD)*k+'px';l.im.style.transformOrigin=`50% ${PAD*k}px`});
   if(!mob){const rg=document.createRange();rg.selectNodeContents(anat.querySelector('.intro h1'));tw=Math.max(280,Math.min(tw,R-rg.getBoundingClientRect().right-48))}
-  const th=tw*TAC.h/TAC.w,tl=mob?(W-tw)/2:R-tw,tt=PH*(mob?.66:.52)-th/2,s=tw/TAC.w;
+  let th=tw*TAC.h/TAC.w,tt=PH*(mob?.66:.52)-th/2;
+  if(mob){ /* vlaječka nesmí do tlačítek: tác začíná až pod nimi a vejde se nad spodní lištu */
+    const od=anat.querySelector('.hero-cta').getBoundingClientRect().bottom-pin.getBoundingClientRect().top+22,dno=PH-54;
+    if(dno-od<th){tw=Math.max(W*.62,(dno-od)*TAC.w/TAC.h);tw=Math.min(tw,W*.94);th=tw*TAC.h/TAC.w}
+    tt=Math.max(od,Math.min(tt,dno-th))}
+  const tl=mob?(W-tw)/2:R-tw,s=tw/TAC.w;
   [hp,hf].forEach(x=>{x.style.width=(TAC.w+2*TAC.p)*s+'px';x.style.left=tl-TAC.p*s+'px';x.style.top=tt-TAC.p*s+'px'});
   const z=L.at(-1),s0=TB.w*tw/(L[0].w*k);
   const gap=mob?10:30;
@@ -739,7 +747,8 @@ function layout(){
 }
 function draw(p){
   const g=G,e=reduce?1:cl((p-(g.mob?.1:.16))/(g.mob?.8:.74));
-  const io=1-cl(e*(g.mob?8:3.6));intro.style.opacity=io;intro.style.visibility=io?'visible':'hidden';
+  /* na mobilu text zmizí dřív, než se burgr začne zvedat */
+  const io=g.mob&&!reduce?1-cl((p-.02)/.115):1-cl(e*3.6);intro.style.opacity=io;intro.style.visibility=io?'visible':'hidden';
   hf.style.opacity=1-cl((e-.004)/.05);hp.style.opacity=1-cl((e-.03)/(g.mob?.17:.27));st.style.opacity=e>0?1:.001;
   /* přesun z tácu a rozevírání běží zároveň, aby každý swipe něco otevřel */
   const m=smooth(cl((e-.05)/.45)),o=.35*cl((e-.06)/.94)+.65*smooth(cl((e-.06)/.94)),S=g.s0+(1-g.s0)*m,ty=g.dy*(1-m);
