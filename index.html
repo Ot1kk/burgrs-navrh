@@ -378,9 +378,12 @@ footer .links a::after{content:" →";color:var(--gold)}
 .call b,.fcall b{font-family:var(--menu)!important;font-weight:900!important;letter-spacing:.02em!important}
 @media (max-width:899px){
 .dock{grid-template-columns:1fr 1fr 1.55fr;align-items:stretch;padding:0 0 calc(env(safe-area-inset-bottom)*.2)}
-.dock a{flex-direction:row;justify-content:center;align-items:center;padding:10px 0 9px;font-family:var(--cond);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.1em}
+.dock{transition:transform .24s cubic-bezier(.23,1,.32,1),visibility 0s}
+.dock.away:not(:focus-within){transform:translateY(calc(100% + env(safe-area-inset-bottom)));visibility:hidden;transition:transform .24s cubic-bezier(.23,1,.32,1),visibility 0s .24s}
+@media (prefers-reduced-motion:reduce){.dock,.dock.away:not(:focus-within){transition:none}}
+.dock a{flex-direction:row;justify-content:center;align-items:center;padding:8px 0;min-height:44px;font-family:var(--cond);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.1em}
 .dock a+a{border-left:1px solid var(--line)!important}
-.dock a.c{display:grid;place-content:center;gap:0;text-align:center;line-height:1.05;padding:9px 6px;letter-spacing:0;text-transform:none}
+.dock a.c{display:grid;place-content:center;gap:0;text-align:center;line-height:1.05;padding:5px 6px;letter-spacing:0;text-transform:none}
 .dock a.c span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}
 .dock a.c b{font-family:var(--menu);font-weight:900;font-size:19px;letter-spacing:.02em}
 }
@@ -658,6 +661,10 @@ function show(id,jump){
     if(t<=bar+1)scrollTo({top:scrollY+cats.getBoundingClientRect().top-bar-tabs.offsetHeight-10})}
 }
 links.forEach(a=>{a.setAttribute('role','tab');a.addEventListener('click',e=>{e.preventDefault();show(a.hash.slice(1),true)})});
+/* spodní lišta na mobilu: při sjíždění dolů zmizí, při pohybu nahoru se vrátí */
+{const dk=document.querySelector('.dock');let ly=0,run=0;
+addEventListener('scroll',()=>{const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight)),d=y-ly;ly=y;
+  run=d*run<0?d:run+d;if(y<80||run<-12)dk.classList.remove('away');else if(run>24)dk.classList.add('away')},{passive:true})}
 /* na mobilu: řada záložek vždy zastaví na začátku slova, konec je vyblednutý */
 const edge=()=>{const m=tabs.scrollWidth-tabs.clientWidth;tabs.classList.toggle('l',tabs.scrollLeft>4);tabs.classList.toggle('r',tabs.scrollLeft>=m-4)};
 function fitTabs(){const z=links.at(-1);z.style.marginRight='';if(innerWidth>=1100)return edge();
