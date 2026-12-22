@@ -395,6 +395,14 @@ footer .links a::after{content:" →";color:var(--gold)}
 .toast{background:var(--paper);color:var(--ink);border:1px solid var(--ink)}
 .menu{scroll-margin-top:-60px}
 @media (min-width:1100px){.tabs{justify-content:space-between;gap:0}.tabs a{padding-left:0;padding-right:0;font-size:16px;letter-spacing:.05em}}
+@media (max-width:1099px){
+.tabs{gap:0;margin-left:-20px;margin-right:-20px;padding-left:20px;scroll-snap-type:x mandatory;scroll-padding-left:20px;overscroll-behavior-x:contain}
+.tabs a{padding-left:0;padding-right:0;margin-right:26px;scroll-snap-align:start}
+.tabs::before,.tabs::after{content:"";position:sticky;z-index:1;flex:none;align-self:stretch;pointer-events:none;transition:opacity .2s}
+.tabs::before{left:-20px;width:20px;margin-left:-20px;background:linear-gradient(90deg,var(--paper) 55%,transparent);opacity:0}
+.tabs::after{right:0;width:64px;margin-left:-64px;background:linear-gradient(270deg,var(--paper) 15%,transparent)}
+.tabs.l::before{opacity:1}.tabs.r::after{opacity:0}
+}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
@@ -500,7 +508,7 @@ footer .links a::after{content:" →";color:var(--gold)}
         </dd></div>
       </dl>
       <p class="notice" id="notice" hidden></p>
-      <div class="btns"><a class="btn dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=Burgr%27s+Fresh+Burger+Bistro%2C+Tyr%C5%A1ova+3214%2F8%2C+Hodon%C3%ADn" target="_blank" rel="noopener">Navigovat</a><a class="btn line" href="tel:+420604187489">Rezervovat stůl</a></div>
+      <div class="btns"><a class="btn dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=Burgr%27s+Fresh+Burger+Bistro%2C+Tyr%C5%A1ova+3214%2F8%2C+Hodon%C3%ADn" target="_blank" rel="noopener">Navigovat</a><a class="btn line" href="rezervace.html">Rezervovat stůl</a></div>
     </div>
   </div>
 </section>
@@ -645,11 +653,16 @@ function show(id,jump){
   if(!secs.some(x=>x.id===id))id=secs[0].id;
   secs.forEach(x=>x.hidden=x.id!==id);
   links.forEach(a=>{const on=a.hash==='#'+id;a.classList.toggle('on',on);a.setAttribute('aria-selected',on);
-    if(on)tabs.scrollTo({left:a.offsetLeft-(tabs.clientWidth-a.offsetWidth)/2,behavior:'smooth'})});
+    if(on)tabs.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})});
   if(jump){const bar=document.querySelector('.top').offsetHeight,t=tabs.getBoundingClientRect().top;
     if(t<=bar+1)scrollTo({top:scrollY+cats.getBoundingClientRect().top-bar-tabs.offsetHeight-10})}
 }
 links.forEach(a=>{a.setAttribute('role','tab');a.addEventListener('click',e=>{e.preventDefault();show(a.hash.slice(1),true)})});
+/* na mobilu: řada záložek vždy zastaví na začátku slova, konec je vyblednutý */
+const edge=()=>{const m=tabs.scrollWidth-tabs.clientWidth;tabs.classList.toggle('l',tabs.scrollLeft>4);tabs.classList.toggle('r',tabs.scrollLeft>=m-4)};
+function fitTabs(){const z=links.at(-1);z.style.marginRight='';if(innerWidth>=1100)return edge();
+  const m=tabs.scrollWidth-tabs.clientWidth,n=links.find(a=>a.offsetLeft-20>=m-1);if(n)z.style.marginRight=26+n.offsetLeft-20-m+'px';edge()}
+tabs.addEventListener('scroll',edge,{passive:true});addEventListener('resize',fitTabs);fitTabs();if(document.fonts)document.fonts.ready.then(fitTabs);
 show('');
 
 /* ---------- živý stav otevření a rozvozu ---------- */

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rezervace stolu, Burgr's Hodonín</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Rezervace stolu v Burgr's Fresh Burger Bistro, Tyršova 3214/8, Hodonín.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@900&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ECE4C8; --paper2:#E2D8B6; --ink:#1B1712; --ink2:#5A4E3E; --rust:#915E33; --rust2:#B4743E;
+  --teal:#1D4E57; --gold:#C9A443; --line:#C9BC95; --wood:#2A1712;
+  --slab:'Lora',Georgia,serif; --serif:'Lora',Georgia,serif; --menu:'Playfair Display',Georgia,serif; --cond:'Barlow Condensed','Arial Narrow',sans-serif;
+  --bar:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--cond);font-size:19px;line-height:1.35;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.35),transparent 60%),radial-gradient(ellipse at 90% 60%,rgba(120,90,40,.08),transparent 55%)}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--bar)}
+.top img{display:block;width:50px;height:50px}
+.back{font-weight:600;font-size:17px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;padding:12px 0}
+.back:hover{color:var(--rust)}
+main.wrap{padding:44px 20px 72px}
+h1{font-family:var(--slab);font-weight:700;font-size:clamp(36px,7vw,52px);line-height:1.05;letter-spacing:-.01em}
+.lead{color:var(--ink2);margin:12px 0 34px}
+fieldset{border:0;margin-bottom:30px;min-width:0}
+legend,.f label{display:block;font-family:var(--slab);font-weight:600;font-size:20px;margin-bottom:12px}
+.opts{display:grid;gap:8px}
+.days{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.ppl{grid-template-columns:repeat(8,1fr)}.times{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
+.opts label{position:relative;display:block;cursor:pointer}
+.opts input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.opts span{display:grid;place-content:center;text-align:center;min-height:48px;padding:6px 4px;border:1.5px solid var(--line);border-radius:4px;font-weight:500;line-height:1.15;transition:background-color .15s,border-color .15s}
+.opts small{display:block;font-size:15px;color:var(--ink2)}
+@media (hover:hover){.opts label:hover span{border-color:var(--ink)}}
+.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}.opts input:checked+span small{color:var(--paper2)}
+.opts input:focus-visible+span,.btn:focus-visible,.f input:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:30px}
+.f input{width:100%;height:52px;border:1.5px solid var(--line);border-radius:4px;background:#f7f1de;color:var(--ink);font:500 19px var(--cond);padding:0 14px}
+.btn{display:inline-flex;justify-content:center;border:0;cursor:pointer;text-decoration:none;font:600 19px var(--cond);text-transform:uppercase;letter-spacing:.07em;padding:16px 26px;border-radius:4px;background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--rust)}
+.err{color:#9c2a22;font-weight:600;min-height:26px;margin-bottom:10px}
+.hint{color:var(--ink2);margin-top:12px}
+.sum{border-top:2px solid var(--ink);margin:28px 0}
+.sum div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line)}
+.sum dt{color:var(--ink2)}.sum dd{font-family:var(--slab);font-weight:600;text-align:right;overflow-wrap:anywhere}
+.demo{border:1.5px solid var(--rust);border-radius:4px;padding:16px 18px;margin-bottom:26px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.line:hover{background:var(--ink);color:var(--paper)}
+[hidden]{display:none!important}
+@media (max-width:560px){.f{grid-template-columns:1fr}.ppl{grid-template-columns:repeat(4,1fr)}.btn{width:100%}main.wrap{padding-top:30px}}
+</style>
+</head>
+<body>
+<div style="background:#1b1714;color:#efe6cf;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px">Návrh nového webu pro Burgr's – pracovní verze, nejde o oficiální stránku bistra.</div>
+<header class="top"><div class="wrap"><a href="index.html" aria-label="Zpět na úvod"><img src="logo-tmave-s.webp" alt="Burgr's Fresh Burger Bistro" width="50" height="50"></a><a class="back" href="index.html">Zpět na web</a></div></header>
+<main class="wrap">
+<form id="f" novalidate>
+  <h1>Rezervace stolu</h1>
+  <p class="lead">Tyršova 3214/8, Hodonín. Otevřeno denně 11–22, kuchyně do 21:30.</p>
+  <fieldset><legend>Který den?</legend><div class="opts days" id="days"></div></fieldset>
+  <fieldset><legend>Kolik vás přijde?</legend><div class="opts ppl" id="ppl"></div><p class="hint">Je vás víc než osm? Zavolejte na <a href="tel:+420604187489">604&nbsp;187&nbsp;489</a>.</p></fieldset>
+  <fieldset><legend>V kolik?</legend><div class="opts times" id="times"></div></fieldset>
+  <div class="f"><div><label for="n">Jméno</label><input id="n" autocomplete="name"></div><div><label for="t">Telefon</label><input id="t" type="tel" inputmode="tel" autocomplete="tel"></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn">Rezervovat stůl</button>
+  <p class="hint">Ukázka návrhu: formulář zatím nic neodesílá ani neukládá.</p>
+</form>
+<section id="ok" style="outline:0" hidden tabindex="-1">
+  <h1>Takhle by vypadalo potvrzení</h1>
+  <dl class="sum" id="sum"></dl>
+  <p class="demo"><b>Je to jen ukázka, stůl rezervovaný nemáte.</b> Nic se neodeslalo. Skutečnou rezervaci domluvíte na 604&nbsp;187&nbsp;489.</p>
+  <div class="row"><a class="btn" href="tel:+420604187489">Zavolat do bistra</a><button class="btn line" id="again" type="button">Upravit</button></div>
+</section>
+</main>
+<script>
+const CLOSED=['12-24','12-25','12-31','01-01'],$=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');
+const DN=['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'];
+const opt=(n,v,h,c)=>`<label><input type="radio" name="${n}" value="${v}"${c?' checked':''}><span>${h}</span></label>`;
+const now=new Date(),left=now.getHours()*60+now.getMinutes()+30;
+/* časy po půl hodině, poslední 20:30, ať se stihne kuchyně */
+const slots=[];for(let m=660;m<=1230;m+=30)slots.push(m);
+const days=[];for(let i=0;days.length<8;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
+  if(CLOSED.includes(p2(d.getMonth()+1)+'-'+p2(d.getDate()))||(i===0&&left>1230))continue;
+  days.push({i,l:i===0?'dnes':i===1?'zítra':DN[d.getDay()],d:`${d.getDate()}. ${d.getMonth()+1}.`})}
+$('days').innerHTML=days.map((x,j)=>opt('d',j,`${x.l}<small>${x.d}</small>`,!j)).join('');
+$('ppl').innerHTML=[1,2,3,4,5,6,7,8].map(n=>opt('p',n,n,n===2)).join('');
+const val=n=>document.querySelector(`input[name=${n}]:checked`)?.value;
+function times(){const k=val('h'),t=days[val('d')].i===0;$('times').innerHTML=slots.filter(m=>!t||m>=left).map(m=>{const h=Math.floor(m/60)+':'+p2(m%60);return opt('h',h,h,h===k)}).join('')}
+times();$('days').addEventListener('change',times);
+$('f').addEventListener('submit',e=>{e.preventDefault();const n=$('n').value.trim(),t=$('t').value.trim();
+  const bad=!val('h')?['Vyberte čas.',document.querySelector('input[name=h]')]:!n?['Napište jméno.',$('n')]:t.replace(/\D/g,'').length<9?['Napište telefon, aspoň devět číslic.',$('t')]:null;
+  $('err').textContent=bad?bad[0]:'';if(bad){bad[1].focus();return}
+  const x=days[val('d')];$('sum').innerHTML='';[['Den',`${x.l} ${x.d}`],['Čas',val('h')],['Počet hostů',val('p')],['Jméno',n],['Telefon',t]].forEach(([a,b])=>{const r=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;r.append(dt,dd);$('sum').append(r)});
+  $('f').hidden=true;$('ok').hidden=false;scrollTo(0,0);$('ok').focus({preventScroll:true})});
+$('again').addEventListener('click',()=>{$('ok').hidden=true;$('f').hidden=false;scrollTo(0,0)});
+</script>
+</body>
+</html>
