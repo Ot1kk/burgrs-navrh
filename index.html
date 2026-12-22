@@ -397,8 +397,12 @@ footer .links a::after{content:" →";color:var(--gold)}
 .toast{position:fixed;left:50%;bottom:32px;z-index:99;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:13px 20px;font-family:var(--cond);font-weight:500;font-size:18px;transition:opacity .2s,transform .2s cubic-bezier(.2,.7,.2,1)}
 .toast{background:var(--paper);color:var(--ink);border:1px solid var(--ink)}
 .menu{scroll-margin-top:-60px}
-html,body{overflow-x:clip}
-@media (min-width:1100px){.tabs{justify-content:space-between;gap:0;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:0 calc(50vw - 50%)}.tabs a{padding-left:0;padding-right:0;font-size:16px;letter-spacing:.05em}}
+/* počítač: lišta drží šířku obsahu, posouvá se překliknutím nebo tažením myší */
+@media (min-width:1100px){.tabs{gap:0;cursor:grab}.tabs.tah{cursor:grabbing;user-select:none}.tabs a{padding-left:16px;padding-right:16px}.tabs a:first-of-type{padding-left:0}
+.tabs::before,.tabs::after{content:"";position:sticky;z-index:1;flex:none;align-self:stretch;width:70px;pointer-events:none;transition:opacity .2s}
+.tabs::before{left:0;margin-right:-70px;background:linear-gradient(90deg,var(--paper) 10%,transparent);opacity:0}
+.tabs::after{right:0;margin-left:-70px;background:linear-gradient(270deg,var(--paper) 10%,transparent)}
+.tabs.l::before{opacity:1}.tabs.r::after{opacity:0}}
 @media (max-width:1099px){
 .tabs{gap:0;margin-left:-20px;margin-right:-20px;padding-left:20px;scroll-snap-type:x mandatory;scroll-padding-left:20px;overscroll-behavior-x:contain}
 .tabs a{padding-left:0;padding-right:0;margin-right:26px;scroll-snap-align:start}
@@ -657,7 +661,7 @@ function show(id,jump){
   if(!secs.some(x=>x.id===id))id=secs[0].id;
   secs.forEach(x=>x.hidden=x.id!==id);
   links.forEach(a=>{const on=a.hash==='#'+id;a.classList.toggle('on',on);a.setAttribute('aria-selected',on);
-    if(on)tabs.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})});
+    if(on)tabs.scrollTo({left:innerWidth>=1100?(x=>x<60?0:x)(a.offsetLeft-(tabs.clientWidth-a.offsetWidth)/2):a.offsetLeft-20,behavior:'smooth'})});
   if(jump){const bar=document.querySelector('.top').offsetHeight,t=tabs.getBoundingClientRect().top;
     if(t<=bar+1)scrollTo({top:scrollY+cats.getBoundingClientRect().top-bar-tabs.offsetHeight-10})}
 }
@@ -672,7 +676,14 @@ addEventListener('scroll',()=>{const y=Math.max(0,Math.min(scrollY,document.docu
 const edge=()=>{const m=tabs.scrollWidth-tabs.clientWidth;tabs.classList.toggle('l',tabs.scrollLeft>4);tabs.classList.toggle('r',tabs.scrollLeft>=m-4)};
 function fitTabs(){const z=links.at(-1);z.style.marginRight='';if(innerWidth>=1100)return edge();
   const m=tabs.scrollWidth-tabs.clientWidth,n=links.find(a=>a.offsetLeft-20>=m-1);if(n)z.style.marginRight=26+n.offsetLeft-20-m+'px';edge()}
-tabs.addEventListener('scroll',edge,{passive:true});addEventListener('resize',fitTabs);fitTabs();if(document.fonts)document.fonts.ready.then(fitTabs);
+tabs.addEventListener('scroll',edge,{passive:true});
+/* tažení myší; po tažení se neklikne na kategorii pod kurzorem */
+{let x0=null,s0=0,tah=false;tabs.addEventListener('dragstart',e=>e.preventDefault());
+tabs.addEventListener('pointerdown',e=>{tah=false;if(e.pointerType==='mouse'&&e.button===0){x0=e.clientX;s0=tabs.scrollLeft}});
+addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;if(!tah&&Math.abs(d)>5){tah=true;tabs.classList.add('tah')}if(tah)tabs.scrollTo({left:s0-d,behavior:'instant'})});
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>{x0=null;tabs.classList.remove('tah')}));
+tabs.addEventListener('click',e=>{if(tah){e.preventDefault();e.stopPropagation();tah=false}},true)}
+addEventListener('resize',fitTabs);fitTabs();if(document.fonts)document.fonts.ready.then(fitTabs);
 show('');
 
 /* ---------- živý stav otevření a rozvozu ---------- */
