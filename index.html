@@ -392,6 +392,9 @@ footer .links a::after{content:" →";color:var(--gold)}
 .anat .hphoto{display:block;filter:none;max-width:none;height:auto;will-change:opacity}
 .anat .ltag,.anat .end{transition:none;will-change:transform,opacity}
 .toast{position:fixed;left:50%;bottom:32px;z-index:99;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:13px 20px;font-family:var(--cond);font-weight:500;font-size:18px;transition:opacity .2s,transform .2s cubic-bezier(.2,.7,.2,1)}
+.toast{background:var(--paper);color:var(--ink);border:1px solid var(--ink)}
+.menu{scroll-margin-top:-60px}
+@media (min-width:1100px){.tabs{justify-content:space-between;gap:0}.tabs a{padding-left:0;padding-right:0;font-size:16px;letter-spacing:.05em}}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
@@ -656,9 +659,11 @@ function status(){
   const now=new Date(),key=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
   const t=now.getHours()*60+now.getMinutes(),el=document.getElementById('status'),sp=el.querySelector('span');
   let txt,open=false;
-  if(CLOSED.includes(key)){txt='<b>Dnes zavřeno</b> · svátek'}
+  const next=()=>{const d=new Date(now);for(let i=1;i<9;i++){d.setDate(d.getDate()+1);const k=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    if(!CLOSED.includes(k))return i===1?'zítra od 11:00':`otevíráme ${d.getDate()}. ${d.getMonth()+1}. v 11:00`}};
+  if(CLOSED.includes(key)){txt='<b>Dnes zavřeno</b> · '+next()}
   else if(t<660){txt=`<b>Otevíráme v 11:00</b><i> · kuchyně do 21:30</i><i class="x"> · rozvážíme 11–21</i>`}
-  else if(t>=1320){txt='<b>Zavřeno</b> · zítra od 11:00'}
+  else if(t>=1320){txt='<b>Zavřeno</b> · '+next()}
   else{open=true;txt=t<1260?`<b>Otevřeno do 22:00</b><i> · kuchyně do 21:30</i><i class="x"> · rozvážíme do 21:00</i>`:(t<1290?`<b>Otevřeno do 22:00</b><i> · kuchyně do 21:30</i>`:`<b>Otevřeno do 22:00</b><i> · kuchyně už zavřená</i>`)}
   sp.innerHTML=txt;
   const n=document.getElementById('notice'),m=now.getMonth(),d=now.getDate();
@@ -701,15 +706,15 @@ function layout(){
 }
 function draw(p){
   const g=G,e=reduce?1:cl((p-(g.mob?.1:.16))/(g.mob?.8:.74));
-  const io=1-cl(e*(g.mob?8:4.5));intro.style.opacity=io;intro.style.visibility=io?'visible':'hidden';
-  hf.style.opacity=1-cl(e/.05);hp.style.opacity=1-cl((e-.03)/.17);st.style.opacity=Math.max(.001,cl(e/.03));
+  const io=1-cl(e*(g.mob?8:3.6));intro.style.opacity=io;intro.style.visibility=io?'visible':'hidden';
+  hf.style.opacity=1-cl(e/.05);hp.style.opacity=1-cl((e-.03)/(g.mob?.17:.27));st.style.opacity=Math.max(.001,cl(e/.03));
   /* přesun z tácu a rozevírání běží zároveň, aby každý swipe něco otevřel */
   const m=smooth(cl(e/.5)),o=.35*cl((e-.06)/.94)+.65*smooth(cl((e-.06)/.94)),S=g.s0+(1-g.s0)*m,ty=g.dy*(1-m);
   st.style.transform=`translate3d(${g.dx*(1-m)}px,${ty}px,0) scale(${S})`;
-  const sp=Math.sin(o*Math.PI);let yb=0;
+  const sp=Math.sin(o*Math.PI);let yb=0,py=-1e4;
   L.forEach((l,i)=>{const y=(l.ay+(l.y-l.ay)*o)*g.k,d=i%2?-1:1;
     l.im.style.transform=`translate3d(${d*sp*8}px,${y-PAD*g.k}px,0) rotate(${d*(sp*(2+i*.35)+o*1.2)}deg)`;
-    l.tg.style.transform=`translate3d(0,${g.sy+ty+(y+l.h*g.k/2)*S-14}px,0)`;l.tg.style.opacity=cl((e-.46-i*.035)/.14);
+    py=Math.max(g.sy+ty+(y+l.h*g.k/2)*S-14,py+(g.mob?20:48));l.tg.style.transform=`translate3d(0,${py}px,0)`;l.tg.style.opacity=cl((e-.46-i*.035)/.14);
     yb=g.sy+ty+(y+l.h*g.k)*S});
   const eo=cl((e-.86)/.12);end.style.opacity=eo;end.style.visibility=eo?'visible':'hidden';end.style.transform=`translate(-50%,${yb+(g.mob?28:56)}px)`;
 }
@@ -735,7 +740,7 @@ if(document.readyState==='complete')warm();else addEventListener('load',warm);
 document.addEventListener('click',ev=>{
   const a=ev.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
   if(h[0]==='#'&&!a.closest('#tabs')){const t=document.getElementById(h.slice(1));if(!t)return;ev.preventDefault();
-    const b=reduce?'auto':'smooth';h==='#burgr'?scrollTo({top:0,behavior:b}):t.scrollIntoView({behavior:b,block:'start'})}
+    const b=reduce?'auto':'smooth';if(h==='#menu')show('');h==='#burgr'?scrollTo({top:0,behavior:b}):t.scrollIntoView({behavior:b,block:'start'})}
   /* na počítači se nevolá: číslo zkopírujeme */
   else if(h.startsWith('tel:')&&matchMedia('(hover:hover) and (pointer:fine)').matches&&navigator.clipboard){ev.preventDefault();
     navigator.clipboard.writeText('+420 604 187 489').then(()=>toast('Číslo 604 187 489 je zkopírované'),()=>toast('Zavolejte nám: 604 187 489'))}
