@@ -363,7 +363,7 @@ footer .links a::after{content:" →";color:var(--gold)}
 @media (min-width:901px){.anat .intro{max-width:700px}.anat .intro h1{font-size:clamp(42px,3.7vw,60px);line-height:1.04}}
 @media (max-width:900px){.anat .intro h1 br.d{display:none}}
 .anat .hphoto{transform-origin:50% 60%;will-change:transform,opacity}
-.anat .hfull{z-index:2}.anat .stack{opacity:0}
+.anat .hfull{z-index:3}.anat .stack{opacity:0}
 @media (max-width:900px){.top .call{display:none}}
 .anat .rating{display:flex;align-items:baseline;gap:6px;margin:0 0 18px;font-family:var(--cond);font-weight:500;font-size:16px;letter-spacing:.02em;color:var(--ink2);text-decoration:none}
 .anat .rating .st{color:var(--rust);letter-spacing:.12em;font-size:14px}
@@ -730,9 +730,9 @@ function layout(){
 function draw(p){
   const g=G,e=reduce?1:cl((p-(g.mob?.1:.16))/(g.mob?.8:.74));
   const io=1-cl(e*(g.mob?8:3.6));intro.style.opacity=io;intro.style.visibility=io?'visible':'hidden';
-  hf.style.opacity=1-cl(e/.05);hp.style.opacity=1-cl((e-.03)/(g.mob?.17:.27));st.style.opacity=Math.max(.001,cl(e/.03));
+  hf.style.opacity=1-cl((e-.004)/.05);hp.style.opacity=1-cl((e-.03)/(g.mob?.17:.27));st.style.opacity=e>0?1:.001;
   /* přesun z tácu a rozevírání běží zároveň, aby každý swipe něco otevřel */
-  const m=smooth(cl(e/.5)),o=.35*cl((e-.06)/.94)+.65*smooth(cl((e-.06)/.94)),S=g.s0+(1-g.s0)*m,ty=g.dy*(1-m);
+  const m=smooth(cl((e-.05)/.45)),o=.35*cl((e-.06)/.94)+.65*smooth(cl((e-.06)/.94)),S=g.s0+(1-g.s0)*m,ty=g.dy*(1-m);
   st.style.transform=`translate3d(${g.dx*(1-m)}px,${ty}px,0) scale(${S})`;
   const sp=Math.sin(o*Math.PI);let yb=0,py=-1e4;
   L.forEach((l,i)=>{const y=(l.ay+(l.y-l.ay)*o)*g.k,d=i%2?-1:1;
@@ -745,7 +745,10 @@ let cur=null,raf=0,last=0;
 const target=()=>cl(-anat.getBoundingClientRect().top/G.range);
 function tick(now){
   const t=target(),dt=Math.min(50,last?now-last:16);last=now;
-  cur=cur===null?t:cur+(t-cur)*(1-Math.exp(-dt/(G.mob?55:110)));if(Math.abs(t-cur)<.0005)cur=t;
+  if(cur===null)cur=t;else{let d=(t-cur)*(1-Math.exp(-dt/(G.mob?55:110)));
+    /* cestou nahoru se burgr skládá nejvýš touhle rychlostí, jinak by konec při švihu jen problikl */
+    if(d<0)d=Math.max(d,-dt*(cur<.32?.00065:.0019));cur+=d}
+  if(Math.abs(t-cur)<.0005)cur=t;
   draw(cur);if(cur!==t)raf=requestAnimationFrame(tick);else{raf=0;last=0}
 }
 const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};

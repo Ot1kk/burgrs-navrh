@@ -361,7 +361,7 @@ footer .links a::after{content:" →";color:var(--gold)}
 @media (min-width:901px){.anat .intro{max-width:700px}.anat .intro h1{font-size:clamp(42px,3.7vw,60px);line-height:1.04}}
 @media (max-width:900px){.anat .intro h1 br.d{display:none}}
 .anat .hphoto{transform-origin:50% 60%;will-change:transform,opacity}
-.anat .hfull{z-index:2}.anat .stack{opacity:0}
+.anat .hfull{z-index:3}.anat .stack{opacity:0}
 @media (max-width:900px){.top .call{display:none}}
 .anat .rating{display:flex;align-items:baseline;gap:6px;margin:0 0 18px;font-family:var(--cond);font-weight:500;font-size:16px;letter-spacing:.02em;color:var(--ink2);text-decoration:none}
 .anat .rating .st{color:var(--rust);letter-spacing:.12em;font-size:14px}
@@ -407,65 +407,29 @@ html,body{overflow-x:clip}
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* ---------- rezervace: rezavá = váš výběr, všude stejně ---------- */
-.rez{padding:56px 0 90px;font-variant-numeric:lining-nums}
+/* ---------- rezervace ---------- */
+.rez{padding:64px 0 96px;font-variant-numeric:lining-nums}
+.rez .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:80px;align-items:center}
 .rez h1{font-family:var(--slab);font-weight:700;font-size:clamp(42px,5vw,64px);line-height:.98}
 .rez .lead{font-size:22px;color:var(--ink2);margin-top:14px}
-.rez form{display:grid;grid-template-columns:330px minmax(0,1fr);gap:0 64px;margin-top:44px;align-items:start}
-.rez fieldset{border:0;min-width:0}
-.rez .l fieldset+fieldset{margin-top:34px}
-.rez legend{font-family:var(--slab);font-weight:700;font-size:24px;line-height:1.1;padding-bottom:10px}
-.rez input[type=radio]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
-.rez .l label{position:relative;border-radius:4px;transition:background-color .15s,color .15s}
-.rez .l label:has(:checked){background:var(--rust);color:#FFF8E8}
-.rez label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
-@media (hover:hover){.rez .l label:has(input:not(:checked):not(:disabled)):hover{background:var(--paper2)}}
-.pocet,.cas{display:grid;border-top:2px solid var(--ink);padding-top:8px;text-align:center;font-weight:600;font-size:21px}
-.pocet{grid-template-columns:repeat(8,1fr)}.pocet label,.cas label{display:grid;place-content:center;height:44px}
-.dny{border-top:2px solid var(--ink);padding-top:8px}
-.dny label{display:grid;grid-template-columns:96px 58px 1fr;align-items:center;height:44px;padding:0 12px;margin:0 -12px;font-size:19px}
-.dny b{font-family:var(--slab);font-weight:600;font-size:18px}.dny b::first-letter{text-transform:uppercase}
-.dny small{font-size:17px;text-align:right;color:var(--ink2)}.dny :checked~small{color:inherit}
-.doba{display:flex;justify-content:space-between;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
-.doba button{border:0;background:none;color:var(--ink2);font:500 19px var(--cond);padding:11px 2px 9px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer}
-.doba button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--ink)}
-.cas{border-top:0}
-.cas .off{color:#8C7D60;text-decoration:line-through}.cas .off input{cursor:not-allowed}
-.rez .hint{color:var(--ink2);font-size:17px;margin-top:10px}
-.leg{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;font-size:18px;padding:2px 0 14px}.leg li{display:flex;align-items:center;gap:8px}
-.leg i{width:20px;height:20px;border-radius:3px;border:2px solid var(--ink);background:#FBF7EA}.leg .v{background:var(--rust);border-color:var(--rust)}.leg .o{background:#D8CBA6;border-color:#D8CBA6}.leg .m{border:1.5px dashed #A0916E;background:none}
-.plan{position:relative;height:528px;border:2px solid var(--ink);border-radius:4px;background:#F4EDD8}
-.plan .z{position:absolute;font-family:var(--slab);font-weight:600;font-size:18px;color:var(--ink2)}
-.plan .bar{left:0;top:0;width:70%;height:58px;background:var(--paper2);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);display:grid;place-content:center;color:var(--ink)}
-.plan .dvere{right:7%;bottom:-4px;width:20%;height:6px;background:var(--paper2)}
-.plan .vchod{right:7%;width:20%;bottom:12px;text-align:center}
-.st{position:absolute;transform:translate(-50%,-50%);height:70px;border:2px solid var(--ink);border-radius:5px;background:#FBF7EA;color:var(--ink);cursor:pointer;display:grid;place-content:center;text-align:center;padding:0;transition:background-color .15s,color .15s,border-color .15s}
-.st b{font-family:var(--slab);font-weight:700;font-size:23px;line-height:1.05;font-variant-numeric:lining-nums}
-.st span{font:500 16px/1.15 var(--cond);white-space:nowrap}
-@media (hover:hover){.st:not(:disabled):not([aria-pressed=true]):hover{background:var(--paper2)}}
-.st:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
-.st[aria-pressed=true]{background:var(--rust);border-color:var(--rust);color:#FFF8E8}
-.st:disabled{cursor:not-allowed;color:#5F5239}
-.st.plny{background:#D8CBA6;border-color:#D8CBA6}
-.st.maly{background:none;border:1.5px dashed #A0916E}
-.veta{font-family:var(--slab);font-weight:600;font-size:24px;line-height:1.25;margin-top:26px}
-.udaje{display:grid;grid-template-columns:1fr 1fr auto;gap:0 28px;margin-top:20px;align-items:end}
-.udaje label{font-weight:500;color:var(--ink2)}
-.udaje input{display:block;width:100%;height:46px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:600 21px var(--slab);outline:0;padding:0}
-.udaje input:focus{border-color:var(--rust);box-shadow:0 1px 0 var(--rust)}
-.err{color:#9C2A22;font-weight:600;margin-top:14px}.err:empty{display:none}
+.rez form{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 30px;margin-top:40px}
+.rez label{grid-column:span 2;font-weight:500;font-size:18px;color:var(--ink2);min-width:0}.rez label.w{grid-column:span 3}
+.rez input,.rez select{display:block;width:100%;min-width:0;height:48px;margin-top:2px;padding:0;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:600 21px var(--slab);text-align:left;-webkit-appearance:none;appearance:none;outline:0}
+.rez select{cursor:pointer;padding-right:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231B1712' stroke-width='2'/%3E%3C/svg%3E") right 2px center no-repeat}
+.rez input::-webkit-date-and-time-value{text-align:left}
+.rez input:focus,.rez select:focus{border-color:var(--rust);box-shadow:0 1px 0 var(--rust)}
+.rez .dole{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:8px}
+.rez .err{grid-column:1/-1;color:#9C2A22;font-weight:600}.rez .err:empty{display:none}
 .rez .btn{border:0;cursor:pointer;justify-content:center}.rez .btn.line{border:2px solid var(--ink)}
-.hotovo{display:grid;grid-template-columns:1fr 1fr;gap:76px;align-items:center;outline:0}
-.hotovo .towns{margin:34px 0 26px}.hotovo .towns b{font:600 19px var(--slab);text-transform:none;overflow-wrap:anywhere;text-align:right}
-.hotovo img{width:min(100%,440px);margin:auto}
-.hotovo .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.rez .pozn{color:var(--ink2);font-size:17px;margin-top:34px;padding-left:14px;border-left:3px solid var(--rust);max-width:560px}
+.rez .foto{width:100%;height:auto;border-radius:4px}
+.rez .towns{margin:32px 0 26px}.rez .towns b{font:600 19px var(--slab);text-transform:none;overflow-wrap:anywhere;text-align:right}
+#ok{outline:0}.rez .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){.rez *{transition:none!important}}
-@media (max-width:900px){.rez{padding:32px 0 60px}.rez form{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:30px}.rez .l fieldset+fieldset{margin-top:26px}
-.hotovo{grid-template-columns:1fr;gap:26px}.hotovo img{width:210px;order:-1;margin:0}
-.top .status{display:none}.zpw{display:block!important;margin-left:auto;padding:12px 0;font-weight:600;font-size:17px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none}}
 .zpw{display:none}
-@media (max-width:560px){.plan{height:436px}.plan .bar{height:46px}.plan .z{font-size:16px}.st{height:54px;border-radius:4px}.st b{font-size:19px}.st span{font-size:14px}.udaje{grid-template-columns:1fr;gap:18px}.veta{font-size:22px}.udaje .btn{margin-top:6px}.leg{gap:6px 16px;font-size:17px}}
+@media (max-width:900px){.rez{padding:34px 0 60px}.rez .wrap{grid-template-columns:minmax(0,1fr);gap:44px}.rez form{margin-top:30px}
+.top .status{display:none}.zpw{display:block;margin-left:auto;padding:12px 0;font-weight:600;font-size:17px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none}}
+@media (max-width:560px){.rez form{gap:22px 24px}.rez label{grid-column:span 3}.rez label.w,.rez label:first-child{grid-column:1/-1}.rez .dole .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -482,36 +446,29 @@ html,body{overflow-x:clip}
   </div>
 </header>
 <main class="rez"><div class="wrap">
-<div id="f">
-  <h1>Kam si sednete?</h1>
-  <p class="lead">Vyberte počet lidí, den a čas. Vhodný stůl vám označíme, klepnutím si zvolíte jiný.</p>
-  <form id="form" novalidate>
-    <div class="l">
-      <fieldset><legend>Kolik vás přijde</legend><div class="slova pocet num" id="pocet"></div><p class="hint">Je vás víc? Zavolejte na <a href="tel:+420604187489">604&nbsp;187&nbsp;489</a>.</p></fieldset>
-      <fieldset><legend>Který den</legend><div class="dny" id="dny"></div></fieldset>
-      <fieldset><legend>V kolik</legend><div class="doba" id="doba"></div><div class="cas" id="cas"></div></fieldset>
-    </div>
-    <div class="r">
-      <fieldset><legend>Který stůl</legend>
-      <ul class="leg"><li><i></i>Volný</li><li><i class="v"></i>Váš stůl</li><li><i class="o"></i>Plno</li><li id="lm"><i class="m"></i>Malý pro vás</li></ul>
-      <div class="plan" id="plan"><div class="z bar">Bar a kuchyně</div><div class="dvere"></div><div class="z vchod">Vchod</div></div></fieldset>
-      <p class="veta" id="veta" aria-live="polite"></p>
-      <p class="hint" id="rada"></p>
-      <div class="udaje"><label>Jméno<input id="n" autocomplete="name"></label><label>Telefon<input id="t" type="tel" inputmode="tel" autocomplete="tel"></label><button class="btn dark">Rezervovat stůl</button></div>
+<div>
+  <div id="f">
+    <h1>Rezervace stolu</h1>
+    <p class="lead">Otevřeno denně 11–22, kuchyně do 21:30.</p>
+    <form id="form" novalidate>
+      <label>Datum<input id="d" type="date" required></label>
+      <label>Čas<select id="c"></select></label>
+      <label>Počet hostů<select id="p"></select></label>
+      <label class="w">Jméno<input id="n" autocomplete="name"></label>
+      <label class="w">Telefon<input id="t" type="tel" inputmode="tel" autocomplete="tel"></label>
       <p class="err" id="err" role="alert"></p>
-      <p class="hint">Ukázka návrhu: rozmístění stolů i obsazenost jsou vymyšlené, formulář nic neodesílá.</p>
-    </div>
-  </form>
-</div>
-<section class="hotovo" id="ok" hidden tabindex="-1">
-  <div>
-    <h1>Takhle by přišlo potvrzení.</h1>
-    <ul class="towns num" id="sum"></ul>
-    <p><b>Je to jen ukázka, stůl rezervovaný nemáte.</b> Nic se neodeslalo. Skutečnou rezervaci domluvíte po telefonu.</p>
-    <div class="row"><a class="btn dark" href="tel:+420604187489">Zavolat do bistra</a><button class="btn line" id="zpet" type="button">Upravit</button></div>
+      <div class="dole"><button class="btn dark">Rezervovat stůl</button><span>nebo zavolejte <a href="tel:+420604187489">604&nbsp;187&nbsp;489</a></span></div>
+    </form>
   </div>
-  <img src="burger-F.webp" alt="">
-</section>
+  <section id="ok" hidden tabindex="-1">
+    <h1>Hotovo, takhle by to bylo.</h1>
+    <ul class="towns" id="sum"></ul>
+    <p><b>Je to jen ukázka, stůl rezervovaný nemáte.</b> Nic se neodeslalo.</p>
+    <div class="row"><a class="btn dark" href="tel:+420604187489">Zavolat do bistra</a><button class="btn line" id="zpet" type="button">Upravit</button></div>
+  </section>
+  <p class="pozn">Ukázka návrhu. Skutečná rezervace by běžela přes hotový rezervační systém, takže formulář může vypadat trochu jinak.</p>
+</div>
+<img class="foto" src="neon-s.webp" alt="Interiér bistra s neonovým nápisem Burgr's">
 </div></main>
 <footer>
   <div class="wrap">
@@ -544,55 +501,19 @@ html,body{overflow-x:clip}
   </div></div>
 </footer>
 <script>
-const CLOSED=['12-24','12-25','12-31','01-01'],$=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');
-const DN=['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'],V=['v neděli','v pondělí','v úterý','ve středu','ve čtvrtek','v pátek','v sobotu'];
-const now=new Date(),left=now.getHours()*60+now.getMinutes()+30,hm=m=>Math.floor(m/60)+':'+p2(m%60);
-const slots=[];for(let m=660;m<=1230;m+=30)slots.push(m);
-const days=[];for(let i=0;days.length<7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
-  if(CLOSED.includes(p2(d.getMonth()+1)+'-'+p2(d.getDate()))||(i===0&&left>1230))continue;
-  days.push({i,w:d.getDay(),d:`${d.getDate()}.\u00a0${d.getMonth()+1}.`})}
-
-/* UKÁZKA: vymyšlených 16 stolů a obsazenost, zhruba 25-30 rezervací denně. [míst, x %, y řada] */
-const T=[[2,10,0],[4,29,0],[4,49,0],[4,69,0],[4,89,0],[2,10,1],[4,29,1],[4,49,1],[4,69,1],[4,89,1],[2,10,2],[6,36,2],[6,65,2],[2,89,2],[2,10,3],[8,43,3]].map(([m,x,r],i)=>({n:i+1,m,x,r}));
-const SIR={2:14,4:16.6,6:26,8:40},rnd=a=>{let h=2166136261;for(const c of a){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return(h>>>0)/4294967296};
-/* host sedí hodinu a půl, další rezervace stolu začne až potom */
-const start=(x,m,t)=>m>=660&&rnd(x.d+'|'+m+'|'+t.n)<(m>=1050&&m<=1170?.19:m>=690&&m<=780?.13:.04)+(x.w===0||x.w>=5?.05:0);
-const plno={};const full=(x,m,t)=>{const k=x.d+t.n;if(!plno[k]){const s=plno[k]=new Set();for(let a=660;a<=1230;a+=30)if(start(x,a,t)){[a,a+30,a+60].forEach(b=>s.add(b));a+=60}}return plno[k].has(m)};
-const mist=m=>m+(m<5?' místa':' míst'),stolu=n=>n===0?'plno':n===1?'1 volný stůl':n<5?n+' volné stoly':n+' volných stolů';
-let stul=null,sam=false,doba=2;
-T.forEach(t=>{const b=t.b=document.createElement('button');b.type='button';b.style.left=t.x+'%';b.style.top=`calc(${[24,44.5,65,85.5][t.r]}%)`;b.style.width=SIR[t.m]+'%';b.innerHTML=`<b>${t.n}</b><span></span>`;
-  b.addEventListener('click',()=>{stul=t.n;sam=true;$('err').textContent='';plan()});$('plan').append(b)});
-
-const val=n=>document.querySelector(`input[name=${n}]:checked`)?.value,den=()=>days[val('d')];
-const POC=['','jednoho','dva','tři','čtyři','pět','šest','sedm','osm'],DOBY=[['Oběd',660,810],['Odpoledne',840,990],['Večer',1020,1230]];
-$('pocet').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<label><input type="radio" name="p" value="${n}"${n===2?' checked':''}>${n}</label>`).join('');
-$('dny').innerHTML=days.map((x,j)=>`<label><input type="radio" name="d" value="${j}"${j?'':' checked'}><b>${x.i===0?'dnes':x.i===1?'zítra':DN[x.w]}</b>${x.d}<small></small></label>`).join('');
-$('doba').innerHTML=DOBY.map((d,i)=>`<button type="button" data-i="${i}">${d[0]}</button>`).join('');
-const volne=(x,m,p)=>m&&(x.i||m>=left)?T.filter(t=>t.m>=p&&!full(x,m,t)):[];
-let cas=1140;
-function casy(){const x=den(),p=+val('p'),ok=slots.filter(m=>volne(x,m,p).length);
-  if(!ok.includes(cas)&&ok.length){cas=ok.reduce((a,m)=>Math.abs(m-cas)<Math.abs(a-cas)?m:a);doba=DOBY.findIndex(d=>cas>=d[1]&&cas<=d[2])}kresli()}
-function kresli(){const x=den(),p=+val('p'),s=slots.filter(m=>m>=DOBY[doba][1]&&m<=DOBY[doba][2]);
-  document.querySelectorAll('#doba button').forEach((b,i)=>b.setAttribute('aria-pressed',i===doba));
-  $('cas').style.gridTemplateColumns=`repeat(${s.length/2},1fr)`;
-  $('cas').innerHTML=s.map(m=>{const v=volne(x,m,p).length;return `<label${v?'':' class="off"'}><input type="radio" name="h" value="${m}"${v?m===cas?' checked':'':' disabled'}>${hm(m)}</label>`}).join('');plan()}
-function plan(){const x=den(),m=cas,p=+val('p'),v=volne(x,m,p),nej=v.length?v.reduce((a,t)=>t.m<a.m?t:a):null;
-  if(!v.some(t=>t.n===stul))sam=false;if(!sam)stul=nej?nej.n:null;
-  document.querySelectorAll('#dny label').forEach((l,i)=>l.querySelector('small').textContent=stolu(volne(days[i],m,p).length));
-  let maly=false;T.forEach(t=>{const f=full(x,m,t),z=!f&&t.m<p,j=t.n===stul;maly=maly||z;
-    t.b.className='st'+(f?' plny':z?' maly':'');t.b.disabled=f||z;t.b.setAttribute('aria-pressed',j);t.b.lastChild.textContent=f?'plno':j?'váš stůl':mist(t.m);
-    t.b.setAttribute('aria-label',`Stůl ${t.n}, ${mist(t.m)}, ${f?'obsazený':z?'pro vás malý':j?'váš výběr':'volný'}`)});
-  $('lm').hidden=!maly;const s=T.find(t=>t.n===stul);
-  const kdy=(x.i===0?'Dnes':x.i===1?'Zítra':V[x.w][0].toUpperCase()+V[x.w].slice(1))+` ${x.d}`;
-  $('veta').textContent=s?`${kdy} v\u00a0${hm(m)}, stůl ${s.n} pro\u00a0${POC[p]}`:'Tenhle den už je plno, zkuste jiný.';
-  $('rada').textContent=s?(sam?`Vybrali jste stůl pro ${s.m}.`:'Tenhle stůl se vám velikostí hodí nejlíp. Chcete sedět jinde? Klepněte na jiný volný.'):''}
-casy();['dny','pocet'].forEach(i=>$(i).addEventListener('change',casy));
-$('doba').addEventListener('click',e=>{const b=e.target.closest('button');if(b){doba=+b.dataset.i;kresli()}});
-$('cas').addEventListener('change',()=>{cas=+val('h');$('err').textContent='';plan()});
-$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('n').value.trim(),t=$('t').value.trim();
-  const bad=!stul?['Vyberte jiný den nebo čas, tady už je plno.',document.querySelector('input[name=d]')]:!n?['Napište jméno.',$('n')]:t.replace(/\D/g,'').length<9?['Napište telefon, aspoň devět číslic.',$('t')]:null;
-  $('err').textContent=bad?bad[0]:'';if(bad){bad[1].focus();return}
-  const x=den();$('sum').innerHTML='';[['Den',DN[x.w]+' '+x.d],['Čas',hm(cas)],['Hostů',val('p')],['Stůl','číslo '+stul],['Jméno',n],['Telefon',t]].forEach(([a,b])=>{const l=document.createElement('li'),d=document.createElement('span'),c=document.createElement('b');d.className='dots';c.textContent=b;l.append(a,d,c);$('sum').append(l)});
+const CLOSED=['12-24','12-25','12-31','01-01'],$=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0'),hm=m=>Math.floor(m/60)+':'+p2(m%60);
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),now=new Date(),left=now.getHours()*60+now.getMinutes()+30;
+const zavreno=v=>CLOSED.includes(v.slice(5))||(v===iso(now)&&left>1230);
+const prvni=new Date(now);while(zavreno(iso(prvni)))prvni.setDate(prvni.getDate()+1);
+$('d').value=iso(prvni);$('d').min=iso(now);
+$('p').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<option${n===2?' selected':''}>${n}</option>`).join('')+'<option value="9">9 a víc</option>';
+function casy(){const k=$('c').value||'18:00',t=$('d').value===iso(now);let h='';for(let m=660;m<=1230;m+=30)if(!t||m>=left)h+=`<option${hm(m)===k?' selected':''}>${hm(m)}</option>`;$('c').innerHTML=h}
+casy();$('d').addEventListener('change',()=>{casy();$('err').textContent=$('d').value&&zavreno($('d').value)?'Tenhle den máme zavřeno, vyberte prosím jiný.':''});
+$('form').addEventListener('submit',e=>{e.preventDefault();const v=$('d').value,n=$('n').value.trim(),t=$('t').value.trim();
+  const bad=!v||v<iso(now)?['Vyberte datum.','d']:zavreno(v)?['Tenhle den máme zavřeno, vyberte prosím jiný.','d']:!n?['Napište jméno.','n']:t.replace(/\D/g,'').length<9?['Napište telefon, aspoň devět číslic.','t']:null;
+  $('err').textContent=bad?bad[0]:'';if(bad){$(bad[1]).focus();return}
+  const x=new Date(v+'T12:00');$('sum').innerHTML='';
+  [['Datum',x.toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'numeric'})],['Čas',$('c').value],['Hostů',$('p').selectedOptions[0].text],['Jméno',n],['Telefon',t]].forEach(([a,b])=>{const l=document.createElement('li'),d=document.createElement('span'),c=document.createElement('b');d.className='dots';c.textContent=b;l.append(a,d,c);$('sum').append(l)});
   $('f').hidden=true;$('ok').hidden=false;scrollTo(0,0);$('ok').focus({preventScroll:true})});
 $('zpet').addEventListener('click',()=>{$('ok').hidden=true;$('f').hidden=false;scrollTo(0,0)});
 </script>
