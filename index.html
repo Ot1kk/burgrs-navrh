@@ -392,7 +392,10 @@ footer .links a::after{content:" →";color:var(--gold)}
 @media (prefers-reduced-motion:no-preference){.anat{height:220vh;height:220svh}}@media (min-width:900px) and (prefers-reduced-motion:no-preference){.anat{height:175vh}}
 .anat .stack{display:block}.anat .stack img{filter:none;max-width:none;height:auto;will-change:transform}
 .anat .hphoto{display:block;filter:none;max-width:none;height:auto;will-change:opacity}
-.anat .ltag,.anat .end{transition:none;will-change:transform,opacity}
+.anat .ltag{transition:opacity .22s;will-change:transform,opacity}.anat .end{transition:opacity .22s,visibility .22s;will-change:transform,opacity}
+/* prolnutí běží samo podle času: stránka nikdy nezůstane stát v půlce */
+.anat .hphoto{transition:opacity .3s}.anat .hfull{transition:opacity .16s}
+.anat .stack{opacity:.001;transition:opacity 0s .18s}.anat .intro{transition:opacity .25s,visibility .25s}.anat .stack.on{opacity:1;transition:none}
 .toast{position:fixed;left:50%;bottom:32px;z-index:99;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:13px 20px;font-family:var(--cond);font-weight:500;font-size:18px;transition:opacity .2s,transform .2s cubic-bezier(.2,.7,.2,1)}
 .toast{background:var(--paper);color:var(--ink);border:1px solid var(--ink)}
 .menu{scroll-margin-top:-60px}
@@ -723,6 +726,7 @@ const L=VRSTVY.layers.map((l,i)=>{const im=new Image();im.decoding='async';im.sr
 let G=null,lastW=0;
 /* všechno měření je tady, během scrollu se už nic neměří */
 function layout(){
+  intro.style.transform='';
   const mob=innerWidth<900,PH=reduce?innerHeight:pin.offsetHeight,W=pin.offsetWidth,V=VRSTVY;lastW=innerWidth;
   const k=Math.min(PH*(mob?.56:.74)/V.H,W*(mob?.62:.4)/V.W),Wk=V.W*k,Hk=V.H*k;
   const R=Math.min(W-28,W/2+600);let tw=mob?Math.min(W*.94,460):Math.min(W*.42,720,PH*1.2);
@@ -742,23 +746,24 @@ function layout(){
   L.forEach(l=>{l.tg.classList.toggle('l',!mob);l.tg.style.top='0';
     if(mob){l.tg.style.left=sl+Wk-gap+'px';l.tg.style.right='auto';l.tg.style.width=Math.min(300,W-sl-Wk+gap-12)+'px'}
     else{l.tg.style.right=W-sl-gap+'px';l.tg.style.left='auto';l.tg.style.width=Math.min(470,sl+gap-12)+'px'}});
-  G={mob,k,sy,s0,dx:tl+TB.x*tw-sl-s0*L[0].x*k,dy:tt+(TB.y+TB.h)*th-sy-s0*(z.ay+z.h)*k,range:Math.max(1,anat.offsetHeight-pin.offsetHeight)};
+  G={mob,ih:intro.offsetTop+intro.offsetHeight,k,sy,s0,dx:tl+TB.x*tw-sl-s0*L[0].x*k,dy:tt+(TB.y+TB.h)*th-sy-s0*(z.ay+z.h)*k,range:Math.max(1,anat.offsetHeight-pin.offsetHeight)};
   end.style.bottom='auto';end.style.top='0';
 }
 function draw(p){
-  const g=G,e=reduce?1:cl((p-(g.mob?.1:.16))/(g.mob?.8:.74));
-  /* na mobilu text zmizí dřív, než se burgr začne zvedat */
-  const io=g.mob&&!reduce?1-cl((p-.02)/.115):1-cl(e*3.6);intro.style.opacity=io;intro.style.visibility=io?'visible':'hidden';
-  hf.style.opacity=1-cl((e-.004)/.05);hp.style.opacity=1-cl((e-.03)/(g.mob?.17:.27));st.style.opacity=e>0?1:.001;
+  const g=G,e=reduce?1:g.mob?cl((p-.03)/.87):cl((p-.16)/.74);
+  /* na mobilu text odjede nahoru jako při běžném scrollu a burgr stoupá za ním */
+  if(g.mob&&!reduce){const y=p*g.range;intro.style.transform=`translate3d(0,${-y}px,0)`;intro.style.opacity=1;intro.style.visibility=y<g.ih?'visible':'hidden'}
+  else{const io=e>.1?0:1;intro.style.opacity=io;intro.style.visibility=io?'visible':'hidden'}
+  hf.style.opacity=e>.002?0:1;hp.style.opacity=e>(g.mob?.13:.14)?0:1;st.classList.toggle('on',e>.002);
   /* přesun z tácu a rozevírání běží zároveň, aby každý swipe něco otevřel */
-  const m=smooth(cl((e-.05)/.45)),o=.35*cl((e-.06)/.94)+.65*smooth(cl((e-.06)/.94)),S=g.s0+(1-g.s0)*m,ty=g.dy*(1-m);
+  const m=smooth(cl(g.mob?(e-.02)/.36:(e-.05)/.45)),o=.35*cl((e-.06)/.94)+.65*smooth(cl((e-.06)/.94)),S=g.s0+(1-g.s0)*m,ty=g.dy*(1-m);
   st.style.transform=`translate3d(${g.dx*(1-m)}px,${ty}px,0) scale(${S})`;
   const sp=Math.sin(o*Math.PI);let yb=0,py=-1e4;
   L.forEach((l,i)=>{const y=(l.ay+(l.y-l.ay)*o)*g.k,d=i%2?-1:1;
     l.im.style.transform=`translate3d(${d*sp*8}px,${y-PAD*g.k}px,0) rotate(${d*(sp*(2+i*.35)+o*1.2)}deg)`;
-    py=Math.max(g.sy+ty+(y+l.h*g.k/2)*S-14,py+(g.mob?20:48));l.tg.style.transform=`translate3d(0,${py}px,0)`;l.tg.style.opacity=cl((e-.46-i*.035)/.14);
+    py=Math.max(g.sy+ty+(y+l.h*g.k/2)*S-14,py+(g.mob?20:48));l.tg.style.transform=`translate3d(0,${py}px,0)`;l.tg.style.opacity=e>(g.mob?.36+i*.055:.5+i*.04)?1:0;
     yb=g.sy+ty+(y+l.h*g.k)*S});
-  const eo=cl((e-.86)/.12);end.style.opacity=eo;end.style.visibility=eo?'visible':'hidden';end.style.transform=`translate(-50%,${yb+(g.mob?28:56)}px)`;
+  const eo=e>.9?1:0;end.style.opacity=eo;end.style.visibility=eo?'visible':'hidden';end.style.transform=`translate(-50%,${yb+(g.mob?28:56)}px)`;
 }
 let cur=null,raf=0,last=0;
 const target=()=>cl(-anat.getBoundingClientRect().top/G.range);

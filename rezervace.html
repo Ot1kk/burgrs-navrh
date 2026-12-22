@@ -390,7 +390,10 @@ footer .links a::after{content:" →";color:var(--gold)}
 @media (prefers-reduced-motion:no-preference){.anat{height:220vh;height:220svh}}@media (min-width:900px) and (prefers-reduced-motion:no-preference){.anat{height:175vh}}
 .anat .stack{display:block}.anat .stack img{filter:none;max-width:none;height:auto;will-change:transform}
 .anat .hphoto{display:block;filter:none;max-width:none;height:auto;will-change:opacity}
-.anat .ltag,.anat .end{transition:none;will-change:transform,opacity}
+.anat .ltag{transition:opacity .22s;will-change:transform,opacity}.anat .end{transition:opacity .22s,visibility .22s;will-change:transform,opacity}
+/* prolnutí běží samo podle času: stránka nikdy nezůstane stát v půlce */
+.anat .hphoto{transition:opacity .3s}.anat .hfull{transition:opacity .16s}
+.anat .stack{opacity:.001;transition:opacity 0s .18s}.anat .intro{transition:opacity .25s,visibility .25s}.anat .stack.on{opacity:1;transition:none}
 .toast{position:fixed;left:50%;bottom:32px;z-index:99;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:13px 20px;font-family:var(--cond);font-weight:500;font-size:18px;transition:opacity .2s,transform .2s cubic-bezier(.2,.7,.2,1)}
 .toast{background:var(--paper);color:var(--ink);border:1px solid var(--ink)}
 .menu{scroll-margin-top:-60px}
@@ -447,15 +450,15 @@ html{touch-action:manipulation}
 .rez .foto{width:100%;height:auto;border-radius:4px}
 .rez .towns{margin:32px 0 26px}.rez .towns b{font:600 19px var(--slab);text-transform:none;overflow-wrap:anywhere;text-align:right}
 #ok{outline:0}.rez .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-@media (max-width:900px){main.rez{padding-top:0}.rez .wrap{gap:28px}.rez .foto{order:-1;justify-self:center;width:calc(100% + 40px);max-width:none;aspect-ratio:3/2;object-fit:cover;object-position:50% 90%;border-radius:0}}
+/* telefon: nadpis, pod ním fotka, pak formulář */
+@media (max-width:900px){.rez .wrap>div,.rez #f:not([hidden]){display:contents}.rez .lead{display:none}.rez .wrap{gap:0}.rez .foto{order:1;justify-self:center;width:calc(100% + 40px);max-width:none;margin-top:24px;aspect-ratio:3/2;object-fit:cover;object-position:50% 90%;border-radius:0}.rez form{order:2}.rez .pozn{order:3}}
 /* číslice stejným písmem jako ceny v menu */
 .pole>button,#t,.seznam b,.kal .hl span,.kal .mr button,.kal .mr button:disabled,.rez #sum b{font-family:var(--menu);font-weight:900;font-variant-numeric:normal}
 .kal .mr button{font-size:18px}.seznam b{font-size:19px}
 .rez .dole a[href^=tel]{font:900 23px/1 var(--menu);font-variant-numeric:normal;text-decoration:none;white-space:nowrap;margin-left:4px}.rez .dole a[href^=tel]:hover{color:var(--rust)}
 [hidden]{display:none!important}
-.zpw{display:none}
-@media (max-width:900px){.rez{padding:34px 0 60px}.rez .wrap{grid-template-columns:minmax(0,1fr);gap:44px}.rez form{margin-top:30px}
-.top .status{display:none}.zpw{display:block;margin-left:auto;padding:12px 0;font-weight:600;font-size:17px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none}}
+@media (max-width:900px){.rez{padding:34px 0 60px}.rez .wrap{grid-template-columns:minmax(0,1fr);gap:0}.rez form{margin-top:30px}
+}
 @media (min-width:901px) and (max-width:1200px){.pole{grid-column:span 3}.pole:first-child{grid-column:1/-1}}
 @media (max-width:560px){.rez form{gap:22px 24px}.pole{grid-column:span 3}.rez label.w,.pole:first-child{grid-column:1/-1}.rez .dole .btn{width:100%}}
 </style>
@@ -466,7 +469,6 @@ html{touch-action:manipulation}
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Burgr's Fresh Burger Bistro – nahoru"><img class="seal" src="logo-tmave-s.webp" alt="Burgr's Fresh Burger Bistro" width="52" height="52"></a>
     <p class="status"><span>Otevřeno denně 11–22 · kuchyně do 21:30</span></p>
-    <a class="zpw" href="index.html">Zpět na web</a>
     <nav aria-label="Hlavní">
       <a href="index.html?cil=menu">Menu</a><a href="index.html?cil=rozvoz">Rozvoz</a><a href="index.html?cil=misto">Kde jsme</a>
     </nav>
