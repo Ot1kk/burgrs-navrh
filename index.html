@@ -662,6 +662,8 @@ function show(id,jump){
     if(t<=bar+1)scrollTo({top:scrollY+cats.getBoundingClientRect().top-bar-tabs.offsetHeight-10})}
 }
 links.forEach(a=>{a.setAttribute('role','tab');a.addEventListener('click',e=>{e.preventDefault();show(a.hash.slice(1),true)})});
+/* odkaz z rezervace na konkrétní část: index.html?cil=menu */
+addEventListener('pageshow',e=>{const c=new URLSearchParams(location.search).get('cil');if(e.persisted||!['menu','rozvoz','misto'].includes(c))return;history.replaceState(null,'',location.pathname);setTimeout(()=>document.getElementById(c).scrollIntoView({behavior:'instant'}),60)});
 /* spodní lišta na mobilu: při sjíždění dolů zmizí, při pohybu nahoru se vrátí */
 {const dk=document.querySelector('.dock');let ly=0,run=0;
 addEventListener('scroll',()=>{const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight)),d=y-ly;ly=y;
