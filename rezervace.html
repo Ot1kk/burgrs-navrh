@@ -413,6 +413,9 @@ footer .links a::after{content:" →";color:var(--gold)}
 }
 html{touch-action:manipulation}
 .menu{padding-bottom:0}
+/* telefon: animace řízená přímo posunem stránky */
+.anat.css{view-timeline:--burgr block;view-timeline-inset:0px}
+.anat.css :is(.stack,.stack img,.ltag,.end,.intro,.hphoto){animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--burgr;animation-range:contain 0% contain calc(0% + var(--dr));transition:none}
 @media (max-width:900px){.anat{margin-top:calc(var(--bar)*-1)}  .my figure:first-child figcaption{margin-top:36px}}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -450,14 +453,14 @@ html{touch-action:manipulation}
 .rez .foto{width:100%;height:auto;border-radius:4px}
 .rez .towns{margin:32px 0 26px}.rez .towns b{font:600 19px var(--slab);text-transform:none;overflow-wrap:anywhere;text-align:right}
 #ok{outline:0}.rez .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-/* telefon: nadpis, pod ním fotka, pak formulář */
-@media (max-width:900px){.rez .wrap>div,.rez #f:not([hidden]){display:contents}.rez .lead{display:none}.rez .wrap{gap:0}.rez .foto{order:1;justify-self:center;width:calc(100% + 40px);max-width:none;margin-top:24px;aspect-ratio:3/2;object-fit:cover;object-position:50% 90%;border-radius:0}.rez form{order:2}.rez .pozn{order:3}}
+/* telefon: formulář, poznámka a úplně dole fotka až k patičce */
+@media (max-width:900px){.rez .wrap>div,.rez #f:not([hidden]){display:contents}.rez .lead{display:none}.rez .wrap{gap:0}.rez .foto{order:4;justify-self:center;width:calc(100% + 40px);max-width:none;margin-top:44px;aspect-ratio:3/2;object-fit:cover;border-radius:0}.rez form{order:2}.rez .pozn{order:3}}
 /* číslice stejným písmem jako ceny v menu */
 .pole>button,#t,.seznam b,.kal .hl span,.kal .mr button,.kal .mr button:disabled,.rez #sum b{font-family:var(--menu);font-weight:900;font-variant-numeric:normal}
 .kal .mr button{font-size:18px}.seznam b{font-size:19px}
 .rez .dole a[href^=tel]{font:900 23px/1 var(--menu);font-variant-numeric:normal;text-decoration:none;white-space:nowrap;margin-left:4px}.rez .dole a[href^=tel]:hover{color:var(--rust)}
 [hidden]{display:none!important}
-@media (max-width:900px){.rez{padding:34px 0 60px}.rez .wrap{grid-template-columns:minmax(0,1fr);gap:0}.rez form{margin-top:30px}
+@media (max-width:900px){.rez{padding:34px 0 0}.rez .wrap{grid-template-columns:minmax(0,1fr);gap:0}.rez form{margin-top:30px}
 }
 @media (min-width:901px) and (max-width:1200px){.pole{grid-column:span 3}.pole:first-child{grid-column:1/-1}}
 @media (max-width:560px){.rez form{gap:22px 24px}.pole{grid-column:span 3}.rez label.w,.pole:first-child{grid-column:1/-1}.rez .dole .btn{width:100%}}
@@ -499,7 +502,7 @@ html{touch-action:manipulation}
   </section>
   <p class="pozn">Ukázka návrhu, obsazenost je vymyšlená. Skutečná rezervace by běžela přes hotový rezervační systém, takže formulář může vypadat trochu jinak.</p>
 </div>
-<img class="foto" src="vecer-a.webp" width="1448" height="1086" alt="Prostřené stoly v bistru večer, na zdi svítí neon Burgr's">
+<img class="foto" src="stoly.webp" width="1500" height="1000" loading="lazy" alt="Prostřené stoly v bistru večer, na zdi svítí neon Burgr's">
 </div></main>
 <footer>
   <div class="wrap">

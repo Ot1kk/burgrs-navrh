@@ -415,6 +415,9 @@ footer .links a::after{content:" →";color:var(--gold)}
 }
 html{touch-action:manipulation}
 .menu{padding-bottom:0}
+/* telefon: animace řízená přímo posunem stránky */
+.anat.css{view-timeline:--burgr block;view-timeline-inset:0px}
+.anat.css :is(.stack,.stack img,.ltag,.end,.intro,.hphoto){animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--burgr;animation-range:contain 0% contain calc(0% + var(--dr));transition:none}
 @media (max-width:900px){.anat{margin-top:calc(var(--bar)*-1)}  .my figure:first-child figcaption{margin-top:36px}}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -726,7 +729,7 @@ const L=VRSTVY.layers.map((l,i)=>{const im=new Image();im.decoding='async';im.sr
 let G=null,lastW=0;
 /* všechno měření je tady, během scrollu se už nic neměří */
 function layout(){
-  intro.style.transform='';
+  anat.classList.remove('css');intro.style.transform='';
   const mob=innerWidth<900,PH=reduce?innerHeight:pin.offsetHeight,W=pin.offsetWidth,V=VRSTVY;lastW=innerWidth;
   const k=Math.min(PH*(mob?.56:.74)/V.H,W*(mob?.62:.4)/V.W),Wk=V.W*k,Hk=V.H*k;
   const R=Math.min(W-28,W/2+600);let tw=mob?Math.min(W*.94,460):Math.min(W*.42,720,PH*1.2);
@@ -775,12 +778,34 @@ function tick(now){
   if(Math.abs(t-cur)<.0005)cur=t;
   draw(cur);if(cur!==t)raf=requestAnimationFrame(tick);else{raf=0;last=0}
 }
-const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
-layout();draw(reduce?1:target());
+const kick=()=>{if(css)konec();else if(!raf)raf=requestAnimationFrame(tick)};
+/* telefon: pohyb se předpočítá do CSS animací vázaných přímo na posun stránky. Prohlížeč je přehrává sám,
+   takže jdou přesně s prstem a nezdržuje je skript. Starší prohlížeče jedou dál přes tick(). */
+const umi=!reduce&&window.CSS&&CSS.supports('animation-timeline:view()')&&CSS.supports('animation-range:contain 0% contain 50%'),styl=document.head.appendChild(document.createElement('style'));
+let css=false;
+const konec=()=>{end.style.visibility=target()>.03+.87*.86?'visible':'hidden'};
+function predpocitej(){
+  css=umi&&G.mob;anat.classList.toggle('css',css);styl.textContent='';if(!css)return;
+  const N=48,els=[st,...L.map(l=>l.im),...L.map(l=>l.tg),end],kf=els.map(()=>''),pc=p=>(p*100).toFixed(3)+'%';
+  for(let i=0;i<=N;i++){const p=i/N;draw(p);els.forEach((x,j)=>kf[j]+=`${pc(p)}{transform:${x.style.transform}}`)}
+  const pe=e=>.03+.87*e,ram=(a,b,od,na)=>`0%,${pc(a)}{opacity:${od}}${pc(b)},100%{opacity:${na}}`;
+  let t='';const an=(x,...k)=>{t+=k.map(([n,v])=>`@keyframes ${n}{${v}}`).join('');x.style.animationName=k.map(v=>v[0]).join(',')};
+  els.forEach((x,j)=>{const k=[['bt'+j,kf[j]]];
+    if(x===st)k.push(['bs',ram(.029,.031,.001,1)]);
+    else if(x===end)k.push(['be',ram(pe(.86),pe(.93),0,1)]);
+    else if(j>L.length){const a=pe(.34+(j-L.length-1)*.055);k.push(['bg'+j,ram(a,a+.05,0,1)])}
+    an(x,...k)});
+  an(intro,['bi',`0%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,${-G.range}px,0)}`]);
+  an(hf,['bf',ram(.031,.034,1,0)]);an(hp,['bh',ram(pe(.05),pe(.2),1,0)]);
+  intro.style.visibility='visible';intro.style.opacity=1;
+  anat.style.setProperty('--dr',G.range+'px');styl.textContent=t;konec();
+}
+layout();predpocitej();if(!css)draw(reduce?1:target());
 if(!reduce)addEventListener('scroll',kick,{passive:true});
 /* na mobilu se při schování lišty mění jen výška – to nepřepočítáváme, jinak burgr poskočí */
-addEventListener('resize',()=>{if(innerWidth<900&&innerWidth===lastW)return;layout();draw(reduce?1:target())});
-if(document.fonts)document.fonts.ready.then(()=>{layout();draw(reduce?1:cur===null?target():cur)});
+addEventListener('resize',()=>{if(innerWidth<900&&innerWidth===lastW)return;prepocet()});
+function prepocet(){layout();predpocitej();if(!css)draw(reduce?1:cur===null?target():cur)}
+if(document.fonts)document.fonts.ready.then(prepocet);
 /* vrstvy i fotky níž si připravíme dopředu, ať na nic nečekáš */
 L.forEach(l=>l.im.decode&&l.im.decode().catch(()=>{}));
 const warm=()=>document.querySelectorAll('img[loading=lazy]').forEach(i=>{i.loading='eager';i.decode&&i.decode().catch(()=>{})});
